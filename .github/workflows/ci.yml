@@ -34,4 +34,6 @@ jobs:
           docker compose up -d
           sleep 5
           docker compose ps
+          curl -f --retry 10 --retry-delay 2 --retry-all-errors "http://localhost:4000/api/news?limit=3"
+          curl -f --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000
           docker compose down
